@@ -4,8 +4,8 @@ Changelog
 5.10.3 (unreleased)
 -------------------
 
-- Nothing changed yet.
-
+- Re-enabled patch to override keywords vocab.
+  [daniele]
 
 5.10.2 (2026-11-18)
 -------------------
