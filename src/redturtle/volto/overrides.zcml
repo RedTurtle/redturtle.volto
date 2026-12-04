@@ -3,9 +3,9 @@
     xmlns:zcml="http://namespaces.zope.org/zcml"
     >
 
-  <!--utility
+  <utility
       name="plone.app.vocabularies.Keywords"
       component=".vocabularies.subject.KeywordsVocabularyFactory"
-      /-->
+      />
 
 </configure>
