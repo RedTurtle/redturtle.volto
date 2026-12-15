@@ -15,7 +15,7 @@ jobs:
       - name: Perform Bandit Analysis
         # v1 (1.0.1) hardcodes Python 3.8, not available on ubuntu-latest anymore:
         # pin a main commit, the only one with the python-version input
-        uses: PyCQA/bandit-action@8970b6163696044b1b81bd86df0d01a7695e65df
+        uses: PyCQA/bandit-action@557e1161bc2d6b38ccff9d14480bac586cd588a9
         with:
             targets: ./src
             python-version: "3.12"
