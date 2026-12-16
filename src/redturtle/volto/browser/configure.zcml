@@ -83,7 +83,7 @@
   <browser:page
       name="RSS"
       for="plone.base.interfaces.syndication.ISyndicatable"
-      class="Products.CMFPlone.browser.syndication.views.FeedView"
+      class=".syndication.RSSFeedView"
       template="templates/RSS.pt"
       permission="zope2.View"
       layer="redturtle.volto.interfaces.IRedturtleVoltoLayer"

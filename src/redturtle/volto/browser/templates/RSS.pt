@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rdf:rdf xmlns="http://purl.org/rss/1.0/"
+<!--
+  RSS 1.0 (RDF) feed. This is XML, not HTML: element names are case sensitive.
+  Do NOT reformat this file with zpretty (or any other HTML formatter): it
+  lowercases element names (rdf:RDF -> rdf:rdf, rdf:Seq -> rdf:seq) and the
+  result is no longer a valid RSS 1.0 feed. The file is excluded from the
+  zpretty pre-commit hook in .meta.toml ([pre_commit] zpretty_extra_lines).
+-->
+<rdf:RDF xmlns="http://purl.org/rss/1.0/"
          xmlns:dc="http://purl.org/dc/elements/1.1/"
          xmlns:media="http://search.yahoo.com/mrss/"
          xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -28,7 +35,7 @@
              "></image>
 
       <items>
-        <rdf:seq>
+        <rdf:Seq>
           <tal:block repeat="item python: items">
             <rdf:li rdf:resource=""
                     tal:attributes="
@@ -36,10 +43,17 @@
                     "
             ></rdf:li>
           </tal:block>
-        </rdf:seq>
+        </rdf:Seq>
       </items>
 
     </channel>
+
+    <image rdf:about="${portal_url}/logo.png">
+      <title tal:content="feed/title">The title</title>
+      <url tal:content="string:${portal_url}/logo.png">Logo URL</url>
+      <link tal:content="feed/link" />
+    </image>
+
     <tal:block repeat="item python: items">
       <item rdf:about=""
             tal:define="
@@ -59,12 +73,13 @@
                                 size item/file/size|nothing;
                                 mime item/file/contentType|nothing;
                               ">
-            <enclosure url="${url}"
-                       tal:attributes="
-                         size size;
-                         type mime;
-                       "
-            ></enclosure>
+            <media:content medium="image"
+                           url="${url}"
+                           tal:attributes="
+                             fileSize size;
+                             type mime;
+                           "
+            />
           </tal:image_metadata>
         </tal:image>
         <content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/"
@@ -88,4 +103,4 @@
     </tal:block>
 
   </tal:block>
-</rdf:rdf>
+</rdf:RDF>
