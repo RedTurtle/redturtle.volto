@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
+<!--!
   RSS 1.0 (RDF) feed. This is XML, not HTML: element names are case sensitive.
   Do NOT reformat this file with zpretty (or any other HTML formatter): it
   lowercases element names (rdf:RDF -> rdf:rdf, rdf:Seq -> rdf:seq) and the
