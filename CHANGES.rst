@@ -1,7 +1,7 @@
 Changelog
 =========
 
-5.10.3 (unreleased)
+5.10.3 (2026-12-18)
 -------------------
 
 - Re-enabled patch to override keywords vocab.
