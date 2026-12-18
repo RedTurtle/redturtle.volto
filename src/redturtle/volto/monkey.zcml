@@ -100,10 +100,10 @@
       />
 
   <monkey:patch
-    module="plone.app.vocabularies.catalog"
-    original="safe_simplevocabulary_from_values"
-    replacement=".vocabularies.subject.unsafe_simplevocabulary_from_values"
-    description="Use raw keyword as token (plone.restapi#782)"
-    />
+      original="safe_simplevocabulary_from_values"
+      replacement=".vocabularies.subject.unsafe_simplevocabulary_from_values"
+      module="plone.app.vocabularies.catalog"
+      description="Use raw keyword as token (plone.restapi#782)"
+      />
 
 </configure>
