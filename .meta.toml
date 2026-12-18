@@ -21,6 +21,11 @@ test_deps_additional = """
 i18ndude_extra_lines = """
         exclude: ^src/redturtle/volto/browser/(find_blocks|fix_links)\\.pt$
 """
+# RSS.pt is an RSS 1.0 (RDF/XML) template: zpretty treats .pt files as HTML and
+# lowercases element names (rdf:RDF -> rdf:rdf), which breaks the feed.
+zpretty_extra_lines = """
+        exclude: ^src/redturtle/volto/browser/templates/RSS\\.pt$
+"""
 
 [pyproject]
 # "possibile" is a legit italian word used in a code comment
