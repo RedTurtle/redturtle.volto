@@ -1,7 +1,7 @@
 Changelog
 =========
 
-5.10.3 (unreleased)
+5.10.4 (unreleased)
 -------------------
 
 - RSS 1.0 feed (``@@RSS``) is valid again for the W3C feed validator:
@@ -12,6 +12,12 @@ Changelog
   ``RSS.pt`` -> ``RSS.xml``, so zpretty formats it as XML and keeps the case.
   [pnicolli]
 
+
+5.10.3 (2026-12-18)
+-------------------
+
+- Re-enabled patch to override keywords vocab.
+  [daniele]
 
 5.10.2 (2026-11-18)
 -------------------
