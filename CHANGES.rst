@@ -4,7 +4,13 @@ Changelog
 5.10.4 (unreleased)
 -------------------
 
-- Nothing changed yet.
+- RSS 1.0 feed (``@@RSS``) is valid again for the W3C feed validator:
+  restore ``rdf:RDF`` / ``rdf:Seq`` (lowercased by zpretty in 5.9.6), serve it as
+  ``application/rdf+xml`` instead of ``application/atom+xml``, replace the
+  non-RSS-1.0 ``<enclosure>`` with ``<media:content medium="image">`` and add the
+  ``<image>`` block referenced by the channel. The template is renamed
+  ``RSS.pt`` -> ``RSS.xml``, so zpretty formats it as XML and keeps the case.
+  [pnicolli]
 
 
 5.10.3 (2026-12-18)

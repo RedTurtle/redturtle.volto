@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--!
+  RSS 1.0 (RDF) feed. This is XML, not HTML: element names are case sensitive.
+  Keep the .xml extension: zpretty formats .xml files as XML, while as a .pt
+  file it would be treated as HTML and element names would be lowercased
+  (rdf:RDF -> rdf:rdf, rdf:Seq -> rdf:seq), breaking the RSS 1.0 feed.
+-->
+<rdf:RDF xmlns="http://purl.org/rss/1.0/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:media="http://search.yahoo.com/mrss/"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:syn="http://purl.org/rss/1.0/modules/syndication/"
+         xmlns:tal="http://xml.zope.org/namespaces/tal"
+>
+
+  <tal:block tal:define="portal_url context/portal_url; image_miniature python:context.portal_registry.get('redturtle.volto.rss_image_miniature', None) or 'thumb'; portal_url_no_api python: portal_url.replace('/api', ''); feed view/feed; items python: [f for f in feed.items];">
+
+    <channel rdf:about=""
+             tal:attributes="rdf:about request/URL;"
+    >
+      <title tal:content="feed/title">The title</title>
+      <link tal:content="feed/link" />
+      <description tal:content="feed/description" />
+      <image tal:attributes="rdf:resource string:${portal_url}/logo.png;" />
+
+      <items>
+        <rdf:Seq>
+          <tal:block repeat="item python: items">
+            <rdf:li rdf:resource=""
+                    tal:attributes="rdf:resource python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);"
+            />
+          </tal:block>
+        </rdf:Seq>
+      </items>
+
+    </channel>
+
+    <image rdf:about="${portal_url}/logo.png">
+      <title tal:content="feed/title">The title</title>
+      <url tal:content="string:${portal_url}/logo.png">Logo URL</url>
+      <link tal:content="feed/link" />
+    </image>
+
+    <tal:block repeat="item python: items">
+      <item rdf:about=""
+            tal:attributes="rdf:about link;"
+            tal:define="link python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);"
+      >
+        <title tal:content="item/title" />
+        <link tal:content="link" />
+        <description tal:content="item/description" />
+        <tal:image tal:condition="python: item.field_name in {'image', 'preview_image'}">
+          <tal:image_metadata tal:define="image_type python: item.field_name; url string:${link}/@@images/${image_type}/${image_miniature}; size item/file/size|nothing; mime item/file/contentType|nothing;">
+            <media:content medium="image"
+                           tal:attributes="fileSize size; type mime;"
+                           url="${url}"
+            />
+          </tal:image_metadata>
+        </tal:image>
+        <content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/"
+                         tal:condition="feed/settings/render_body"
+        >
+          <tal:opencdata tal:replace="structure python:'&lt;![CDATA['" />
+          <tal:block tal:replace="structure item/render_content_core" />
+          <tal:closecdata tal:replace="structure python:']]&gt;'" />
+        </content:encoded>
+        <dc:publisher tal:content="item/publisher" />
+        <dc:creator tal:condition="feed/show_about"
+                    tal:content="item/author_name"
+        >Creator</dc:creator>
+        <dc:rights tal:content="item/rights">Rights</dc:rights>
+        <tal:block tal:repeat="item item/categories">
+          <dc:subject tal:content="item">Item</dc:subject>
+        </tal:block>
+        <dc:date tal:content="item/startdate/HTML4|item/published/HTML4|item/modified/HTML4">Published or last modified date if no published date</dc:date>
+        <dc:type tal:content="item/context/portal_type">Type</dc:type>
+      </item>
+    </tal:block>
+
+  </tal:block>
+</rdf:RDF>
