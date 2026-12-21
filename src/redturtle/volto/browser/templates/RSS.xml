@@ -13,21 +13,21 @@
          xmlns:tal="http://xml.zope.org/namespaces/tal"
 >
 
-  <tal:block tal:define="                portal_url context/portal_url;                image_miniature python:context.portal_registry.get('redturtle.volto.rss_image_miniature', None) or 'thumb';                portal_url_no_api python: portal_url.replace('/api', '');                feed view/feed;                items python: [f for f in feed.items];              ">
+  <tal:block tal:define="portal_url context/portal_url; image_miniature python:context.portal_registry.get('redturtle.volto.rss_image_miniature', None) or 'thumb'; portal_url_no_api python: portal_url.replace('/api', ''); feed view/feed; items python: [f for f in feed.items];">
 
     <channel rdf:about=""
-             tal:attributes="                rdf:about request/URL;              "
+             tal:attributes="rdf:about request/URL;"
     >
       <title tal:content="feed/title">The title</title>
       <link tal:content="feed/link" />
       <description tal:content="feed/description" />
-      <image tal:attributes="                rdf:resource string:${portal_url}/logo.png;              " />
+      <image tal:attributes="rdf:resource string:${portal_url}/logo.png;" />
 
       <items>
         <rdf:Seq>
           <tal:block repeat="item python: items">
             <rdf:li rdf:resource=""
-                    tal:attributes="                       rdf:resource python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);                     "
+                    tal:attributes="rdf:resource python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);"
             />
           </tal:block>
         </rdf:Seq>
@@ -43,16 +43,16 @@
 
     <tal:block repeat="item python: items">
       <item rdf:about=""
-            tal:attributes="               rdf:about link;             "
-            tal:define="               link python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);             "
+            tal:attributes="rdf:about link;"
+            tal:define="link python:getattr(item, 'link', '').replace(portal_url, portal_url_no_api);"
       >
         <title tal:content="item/title" />
         <link tal:content="link" />
         <description tal:content="item/description" />
         <tal:image tal:condition="python: item.field_name in {'image', 'preview_image'}">
-          <tal:image_metadata tal:define="                                 image_type python: item.field_name;                                 url string:${link}/@@images/${image_type}/${image_miniature};                                 size item/file/size|nothing;                                 mime item/file/contentType|nothing;                               ">
+          <tal:image_metadata tal:define="image_type python: item.field_name; url string:${link}/@@images/${image_type}/${image_miniature}; size item/file/size|nothing; mime item/file/contentType|nothing;">
             <media:content medium="image"
-                           tal:attributes="                              fileSize size;                              type mime;                            "
+                           tal:attributes="fileSize size; type mime;"
                            url="${url}"
             />
           </tal:image_metadata>
