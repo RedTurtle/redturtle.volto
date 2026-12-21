@@ -84,7 +84,7 @@
       name="RSS"
       for="plone.base.interfaces.syndication.ISyndicatable"
       class=".syndication.RSSFeedView"
-      template="templates/RSS.pt"
+      template="templates/RSS.xml"
       permission="zope2.View"
       layer="redturtle.volto.interfaces.IRedturtleVoltoLayer"
       />

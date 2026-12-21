@@ -131,7 +131,7 @@ class TestCustomRSSFeed(unittest.TestCase):
 class TestRSSFeedValidity(unittest.TestCase):
     """The RSS view must render a well formed RSS 1.0 (RDF/XML) document.
 
-    This guards against formatters (e.g. zpretty) that treat RSS.pt as HTML
+    This guards against formatters (e.g. zpretty) that treat the RSS template as HTML
     and lowercase element names (rdf:RDF -> rdf:rdf).
     """
 

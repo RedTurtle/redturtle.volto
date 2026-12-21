@@ -320,10 +320,13 @@ We need to check why it's not purged and fix it.
 Template overrides
 ==================
 
-RSS.pt Template
----------------
+RSS Template
+------------
 There is a customization of the Products.CMFPlone.browser.syndication.templates.RSS.pt
-template to add enclosure tag to feed items.
+template (``browser/templates/RSS.xml``) to add a ``media:content`` image to feed items.
+The file has an ``.xml`` extension so that zpretty formats it as XML: as an HTML
+``.pt`` file its element names would be lowercased (``rdf:RDF`` -> ``rdf:rdf``),
+breaking the RSS 1.0 feed.
 A record has also been added to the registry to be able to set the miniature to be
 displayed with the RSS item. This record is named redturtle.volto.rss_image_miniature
 

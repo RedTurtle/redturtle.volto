@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--!
   RSS 1.0 (RDF) feed. This is XML, not HTML: element names are case sensitive.
-  Do NOT reformat this file with zpretty (or any other HTML formatter): it
-  lowercases element names (rdf:RDF -> rdf:rdf, rdf:Seq -> rdf:seq) and the
-  result is no longer a valid RSS 1.0 feed. The file is excluded from the
-  zpretty pre-commit hook in .meta.toml ([pre_commit] zpretty_extra_lines).
+  Keep the .xml extension: zpretty formats .xml files as XML, while as a .pt
+  file it would be treated as HTML and element names would be lowercased
+  (rdf:RDF -> rdf:rdf, rdf:Seq -> rdf:seq), breaking the RSS 1.0 feed.
 -->
 <rdf:RDF xmlns="http://purl.org/rss/1.0/"
          xmlns:dc="http://purl.org/dc/elements/1.1/"

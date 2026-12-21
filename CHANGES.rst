@@ -8,7 +8,8 @@ Changelog
   restore ``rdf:RDF`` / ``rdf:Seq`` (lowercased by zpretty in 5.9.6), serve it as
   ``application/rdf+xml`` instead of ``application/atom+xml``, replace the
   non-RSS-1.0 ``<enclosure>`` with ``<media:content medium="image">`` and add the
-  ``<image>`` block referenced by the channel. ``RSS.pt`` is now excluded from zpretty.
+  ``<image>`` block referenced by the channel. The template is renamed
+  ``RSS.pt`` -> ``RSS.xml``, so zpretty formats it as XML and keeps the case.
   [pnicolli]
 
 
