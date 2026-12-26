@@ -11,6 +11,11 @@ Changelog
   ``<image>`` block referenced by the channel. The template is renamed
   ``RSS.pt`` -> ``RSS.xml``, so zpretty formats it as XML and keeps the case.
   [pnicolli]
+- Fix caching policies being overwritten by the plone.app.caching ones each time an add-on
+  that depends on redturtle.volto was installed: ``with-caching-proxy`` profile is now applied
+  by a pre_handler instead of being a dependency. Upgrade-step restores the overwritten values,
+  keeping the ones customized by hand.
+  [cekk]
 
 
 5.10.3 (2026-12-18)

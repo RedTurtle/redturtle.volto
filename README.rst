@@ -316,6 +316,13 @@ it seems not correctly purged when there are more instances and a content has be
 
 We need to check why it's not purged and fix it.
 
+Etags in tersecaching
+---------------------
+
+We removed the etags from tersecaching (plone.app.caching.terseCaching.plone.content.dynamic.etags) because
+the ``plone.content.dynamic`` ruleset is also used by endpoints that read from the registry (menu, footer, @site...):
+changing them doesn't update the catalog counter, so logged-in users would get a 304 and see the old values.
+
 
 Template overrides
 ==================

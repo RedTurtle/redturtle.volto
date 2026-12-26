@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <metadata>
-  <version>4800</version>
+  <version>4900</version>
   <dependencies>
     <dependency>profile-plone.volto:default</dependency>
-    <dependency>profile-plone.app.caching:with-caching-proxy</dependency>
+    <dependency>profile-plone.app.caching:default</dependency>
     <dependency>profile-collective.volto.gdprcookie:default</dependency>
     <dependency>profile-kitconcept.seo:default</dependency>
     <dependency>profile-collective.volto.sitesettings:default</dependency>

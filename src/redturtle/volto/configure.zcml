@@ -26,6 +26,7 @@
       description="Installs the redturtle.volto add-on."
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/default"
+      pre_handler=".setuphandlers.pre_install"
       post_handler=".setuphandlers.post_install"
       />
 
