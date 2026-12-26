@@ -296,4 +296,12 @@
       destination="4800"
       handler=".upgrades.to_4800"
       />
+  <genericsetup:upgradeStep
+      title="Restore caching policies overwritten by plone.app.caching"
+      description="Only values equal to plone.app.caching ones are changed"
+      profile="redturtle.volto:default"
+      source="4800"
+      destination="4900"
+      handler=".upgrades.to_4900"
+      />
 </configure>

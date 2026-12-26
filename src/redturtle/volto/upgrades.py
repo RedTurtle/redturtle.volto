@@ -645,3 +645,49 @@ def to_4700(context):
 
 def to_4800(context):
     installOrReinstallProduct(api.portal.get(), "experimental.catalogmoveopt")
+
+
+# record: (value set by plone.app.caching:with-caching-proxy, our value)
+OVERWRITTEN_CACHING_RECORDS = {
+    "plone.app.caching.terseCaching.plone.content.dynamic.etags": (
+        ("userid", "catalogCounter", "userLanguage", "skin", "locked", "copy"),
+        (),
+    ),
+    "plone.app.caching.terseCaching.plone.content.dynamic.maxage": (10, 0),
+    "plone.app.caching.terseCaching.plone.content.dynamic.vary": (
+        "Accept",
+        "X-Anonymous, Accept",
+    ),
+    "plone.app.caching.strongCaching.plone.stableResource.maxage": (31536000, 86400),
+}
+OVERWRITTEN_CACHING_OPERATIONS = {
+    "plone.content.itemView": (
+        "plone.app.caching.weakCaching",
+        "plone.app.caching.noCaching",
+    ),
+    "plone.content.folderView": (
+        "plone.app.caching.weakCaching",
+        "plone.app.caching.noCaching",
+    ),
+}
+
+
+def to_4900(context):
+    """
+    Installing an add-on that depends on redturtle.volto used to apply again
+    plone.app.caching:with-caching-proxy, overwriting our values (see
+    setuphandlers.pre_install). Values customized by hand are kept.
+    """
+    registry = api.portal.get_tool("portal_registry")
+    for name, (overwritten, value) in OVERWRITTEN_CACHING_RECORDS.items():
+        if name in registry and registry[name] == overwritten:
+            registry[name] = value
+            logger.info(f"{name}: {overwritten} -> {value}")
+
+    name = "plone.caching.interfaces.ICacheSettings.operationMapping"
+    mapping = dict(registry[name] or {})
+    for ruleset, (overwritten, value) in OVERWRITTEN_CACHING_OPERATIONS.items():
+        if mapping.get(ruleset) == overwritten:
+            mapping[ruleset] = value
+            logger.info(f"{name} {ruleset}: {overwritten} -> {value}")
+    registry[name] = mapping

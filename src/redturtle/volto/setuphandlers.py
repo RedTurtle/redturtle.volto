@@ -83,6 +83,17 @@ def remove_custom_googlebot(context):
     logger.info("Upgrade robots.txt removing custom googlebot")
 
 
+def pre_install(context):
+    """Apply plone.app.caching "with-caching-proxy" profile, before our registry.
+
+    Do not list it in metadata.xml dependencies: it doesn't have a version, so
+    GenericSetup can't know that it's already applied and applies it again (without
+    our profile) each time an add-on that depends on redturtle.volto is installed,
+    overwriting our caching policies.
+    """
+    context.runAllImportStepsFromProfile("profile-plone.app.caching:with-caching-proxy")
+
+
 def post_install(context):
     """Post install script"""
     remove_custom_googlebot(context)
