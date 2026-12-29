@@ -1,6 +1,14 @@
 Changelog
 =========
 
+5.4.0.1 (unreleased)
+--------------------
+
+- Fix ``highlitedContent`` block not shown when it links a file-like content or a
+  Link: resolve its ``href`` to the object url, not to the primary field target.
+  [fevancin]
+
+
 5.4.0 (2023-11-14)
 ------------------
 

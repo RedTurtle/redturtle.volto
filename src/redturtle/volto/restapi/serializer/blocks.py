@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 from copy import deepcopy
 from plone import api
+from plone.app.uuid.utils import uuidToCatalogBrain
 from plone.restapi.behaviors import IBlocks
 from plone.restapi.interfaces import IBlockFieldSerializationTransformer
 from plone.restapi.interfaces import ISerializeToJsonSummary
 from plone.restapi.serializer.blocks import uid_to_url
+from plone.restapi.serializer.utils import RESOLVEUID_RE
 from Products.CMFPlone.interfaces import IPloneSiteRoot
 from redturtle.volto.interfaces import IRedturtleVoltoLayer
 from zope.component import adapter
@@ -103,6 +105,56 @@ class TableResolveUIDSerializer(object):
                         url = entity.get("data", {}).get("url", "")
                         entity["data"]["url"] = uid_to_url(url)
         return value
+
+
+class PlainHrefResolveUIDSerializer(object):
+    """
+    Resolve the block href to the plain url of the referenced object.
+
+    The frontend uses that href to fetch the object data. The default
+    transformers instead point anonymous (and every user who can't edit the
+    target) to the primary field target: the @@download url for files, or the
+    remoteUrl for links, and the fetch fails.
+    """
+
+    order = 0  # before standard ones
+    block_type = None
+
+    def __init__(self, context, request):
+        self.context = context
+        self.request = request
+
+    def __call__(self, value):
+        # copied from plone.restapi.serializer.utils.resolve_uid
+        path = value.get("href", "")
+        if not path or not isinstance(path, str):
+            return value
+        match = RESOLVEUID_RE.match(path)
+        if match is None:
+            return value
+
+        uid, suffix = match.groups()
+        brain = uuidToCatalogBrain(uid)
+        if brain is None:
+            return value
+        href = brain.getURL()
+        if suffix:
+            href = href + suffix
+        value["href"] = href
+
+        return value
+
+
+@implementer(IBlockFieldSerializationTransformer)
+@adapter(IBlocks, IRedturtleVoltoLayer)
+class HighlitedContentSerializerContents(PlainHrefResolveUIDSerializer):
+    block_type = "highlitedContent"
+
+
+@implementer(IBlockFieldSerializationTransformer)
+@adapter(IPloneSiteRoot, IRedturtleVoltoLayer)
+class HighlitedContentSerializerRoot(PlainHrefResolveUIDSerializer):
+    block_type = "highlitedContent"
 
 
 @implementer(IBlockFieldSerializationTransformer)
